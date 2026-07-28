@@ -14,10 +14,14 @@ Generate the page using the brief in `../docs/landing-page-prompt.md` (v0 / Lova
   "name": "kinkeep-landing",
   "version": "1.0.0",
   "scripts": {
-    "start": "npx serve -s . -l $PORT"
-  }
+    "start": "serve . -l ${PORT:-3000}"
+  },
+  "dependencies": { "serve": "^14.2.4" }
 }
 ```
+
+> Do **not** add `-s`/`--single` to the serve command. That is single-page-app mode: it
+> rewrites every path to `index.html`, which silently makes `privacy.html` unreachable.
 
 Then in Railway: New Project → Deploy from GitHub repo → select this repo → set the **root directory** to `landing/` if the repo root isn't the app.
 

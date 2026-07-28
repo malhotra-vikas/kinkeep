@@ -49,10 +49,26 @@ Follows from 1. Needs a small start-time substitution step so `landing/index.htm
 `PASTE_*` placeholders in git and the real values are injected at boot. **Not built yet** — ask
 Claude to do it; it's a short change to `package.json` plus one script.
 
-### 3. Contact email on the privacy page
+### 3. Domain + `contact@` email, then fill it into the privacy page
 `landing/privacy.html:167` and `:186` both read `PASTE_CONTACT_EMAIL`. A privacy policy with no
-working contact address is not a functioning privacy policy, and ad review notices. Decide the
-address (not necessarily your personal Gmail) and paste it in.
+working contact address is not a functioning privacy policy, and ad review notices.
+
+**Decided:** the site's address is **`contact@<domain>`**, on free tiers. Blocked on the domain,
+which isn't purchased yet (candidates: `kinkeep.com` / `kinkeep.co` / `getkinkeep.com`).
+
+Order of operations:
+1. **Buy the domain**, then point its nameservers at **Cloudflare** (free plan).
+2. **Set up forwarding** for `contact@` → your personal inbox. Two free options:
+   - **Cloudflare Email Routing** (recommended) — built into the Cloudflare dashboard you're
+     already in, adds the MX and SPF records for you, no third party. Free, unlimited addresses.
+   - **ImprovMX** free tier — works fine, but it's a second vendor and you add its MX + SPF
+     records by hand. Free tier is 25 aliases, forwarding only.
+   Either way it's **forwarding only** — you receive at `contact@` but replies come from your
+   personal address unless you also configure "send as" in Gmail.
+3. **Send a real test email to `contact@`** and confirm it arrives. Don't skip this: a privacy
+   policy pointing at an address that silently bounces is worse than no address, because you'd
+   never learn that someone asked to be deleted.
+4. **Then** replace `PASTE_CONTACT_EMAIL` in both places in `landing/privacy.html`.
 
 ### 4. Meta Pixel ID
 `landing/index.html:30` and `:34`. Paste the numeric ID **and uncomment lines 20–35**. Without
@@ -66,8 +82,14 @@ cost-per-lead in Ads Manager.
 1. Push to GitHub (already has `origin`).
 2. Railway → New Project → Deploy from GitHub repo → **Settings → Root Directory = `landing`**.
    Without that, Railway looks at the repo root, finds no `package.json`, and the build fails.
-3. Custom domain (Railway → Settings → Networking) — optional but ads look more trustworthy on one.
-4. Verify domain in Meta Business, or post-iOS14 you lose conversion attribution.
+3. Custom domain: Railway → Settings → Networking → Custom Domain → it gives you a CNAME target,
+   which you add in Cloudflare DNS.
+   **Set that record to DNS-only (grey cloud), not proxied (orange cloud).** Proxying in front of
+   Railway is the standard cause of redirect loops and cert-issuance failures here; if you do want
+   the orange cloud later, Cloudflare SSL mode must be **Full (strict)**, never Flexible.
+   Adding the domain in Cloudflare also gets you free HTTPS and is the same dashboard where email
+   routing lives — do both in one sitting.
+4. Verify the domain in Meta Business, or post-iOS14 you lose conversion attribution.
 5. **Submit one real test lead through the live Railway URL**, confirm the row lands, then delete it.
    This is the step that catches a broken deployment before you spend money, not after.
 

@@ -124,8 +124,11 @@ By Sunday you should be able to answer:
 - [x] Privacy page written and linked
 - [x] Test lead lands in the sheet **with UTM fields captured** (verified locally 7/28)
 - [ ] Name confirmed + domain purchased
+- [ ] Domain's nameservers pointed at Cloudflare (free plan)
+- [ ] `contact@<domain>` forwarding live — Cloudflare Email Routing (preferred) or ImprovMX free tier
+- [ ] Test email sent to `contact@` and confirmed received
 - [ ] **Apps Script URL rotated** — the current one is committed to a public repo
-- [ ] Contact email filled in on the privacy page
+- [ ] `PASTE_CONTACT_EMAIL` replaced in `landing/privacy.html` (2 places)
 - [ ] Deployed on Railway (root directory = `landing`); custom domain live with HTTPS
 - [ ] Meta Pixel fires; `Lead` event fires on submit (verified with Pixel Helper)
 - [ ] Facebook Page + Business account + Pixel ready

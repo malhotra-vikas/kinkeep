@@ -15,7 +15,9 @@ You don't want another product like Formspree just yet. Fair. Here are the alter
 Uses only your Google account. Your custom HTML form POSTs to a Google-hosted script URL that appends each lead to a sheet.
 
 ### Set up (once)
-1. Create a Google Sheet named `Kinkeep Leads`. Add a tab called `Leads` with headers: `timestamp | email | caring_status | utm_source | utm_medium | utm_campaign | utm_content | utm_term`.
+1. Create a Google Sheet named `Kinkeep Leads`. Add a tab called `Leads` with headers: `timestamp | email | caring_status | utm_source | utm_medium | utm_campaign | utm_content | utm_term | fbclid | offer`.
+
+> `fbclid` and `offer` are the last two columns. `offer` records which price anchor the visitor saw (`founder_99_first_year`, or `no_price` when `SHOW_PRICING` is off) — without it you cannot compare the price-shown and no-price arms of the test.
 2. In the Sheet: **Extensions → Apps Script**. Paste this:
 
 ```javascript
@@ -31,7 +33,9 @@ function doPost(e) {
     d.utm_medium || '',
     d.utm_campaign || '',
     d.utm_content || '',
-    d.utm_term || ''
+    d.utm_term || '',
+    d.fbclid || '',
+    d.offer || ''
   ]);
   return ContentService
     .createTextOutput(JSON.stringify({ result: 'ok' }))

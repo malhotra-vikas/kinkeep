@@ -31,7 +31,8 @@ Build the landing page in `landing/` per `docs/landing-page-prompt.md`. Specific
 ## Guardrails — do NOT
 - Don't invent testimonials, logos, press, or user counts. It's honest early access.
 - Don't make medical claims or imply medical advice.
-- Don't add pricing, login, or a dashboard — it's a pre-product waitlist.
+- Don't add a login or a dashboard — it's a pre-product waitlist.
+- **Pricing IS shown** (changed 2026-07-28): the page carries a "Founding Member Offer" price anchor — **$99 for your first year, standard $15/month** — modelled on interpretis.ai. This is a *price-anchored waitlist*: we state the price to qualify for willingness-to-pay, but **we take no money and there is no checkout**. Do not add a payment button, Stripe link, or pre-pay flow without asking. Live in `KINKEEP.OFFER` in `landing/index.html`; `SHOW_PRICING:false` reverts to a no-price page and stamps those leads `no_price`.
 - Don't add form fields beyond email + the one qualifying question.
 - Don't commit secrets (pixel IDs tied to accounts, tokens) or real lead data — `.gitignore` already covers `.env` and `leads.*`.
 - Keep the ad promise and the page promise identical (the three angles in `facebook-ads-pack.md` map 1:1 to the three page headlines) — mismatch raises ad cost.

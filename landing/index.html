@@ -50,6 +50,60 @@
 -->
 <!-- ======================= END GA4 ========================== -->
 
+<!-- ============================================================
+     COPY / OFFER CONFIG — the only place to edit for A/B tests.
+     Everything below is applied by applyKinkeepCopy() so the page
+     never has two sources of truth for a headline or a price.
+     ============================================================ -->
+<script>
+  var KINKEEP = {
+    /* Headline test. Keep in sync with the ad angles in
+       docs/facebook-ads-pack.md:
+         A = "Overwhelm"   B = "Source of truth"   C = "Siblings"  */
+    ACTIVE_VARIANT: 'A',
+    HEADLINES: {
+      A: "You shouldn’t have to be the only one who knows everything.",
+      B: "Everything about Mom and Dad’s care, finally in one place.",
+      C: "Stop being your family’s on-call answering service."
+    },
+
+    /* Founding-member price anchor.
+       SHOW_PRICING:false hides the whole offer block and stamps the
+       lead as 'no_price' — that is how you A/B price vs no price.
+       NOTE: nobody is charged here. This is a price-anchored waitlist:
+       we state the price, we take an email, we take no money. */
+    SHOW_PRICING: true,
+    OFFER: {
+      id:     'founder_99_first_year',   // written to the `offer` column
+      badge:  'Founding Member Offer',
+      price:  '$99',
+      period: 'for your first year',
+      anchor: 'Standard pricing will be $15/month. Founder pricing closes when the first group fills.'
+    }
+  };
+
+  function applyKinkeepCopy(root) {
+    var h = root.getElementById && root.getElementById('headline');
+    if (h) { h.textContent = KINKEEP.HEADLINES[KINKEEP.ACTIVE_VARIANT]; }
+
+    root.querySelectorAll('[data-offer]').forEach(function (block) {
+      if (!KINKEEP.SHOW_PRICING) { block.hidden = true; return; }
+      var set = function (sel, text) {
+        var el = block.querySelector(sel);
+        if (el) { el.textContent = text; }
+      };
+      set('[data-offer-badge]',  KINKEEP.OFFER.badge);
+      set('[data-offer-price]',  KINKEEP.OFFER.price);
+      set('[data-offer-period]', KINKEEP.OFFER.period);
+      set('[data-offer-anchor]', KINKEEP.OFFER.anchor);
+    });
+
+    root.querySelectorAll('[data-price-gated]').forEach(function (el) {
+      el.hidden = !KINKEEP.SHOW_PRICING;
+    });
+  }
+</script>
+
 <style>
   *, *::before, *::after { box-sizing: border-box; }
 
@@ -88,14 +142,16 @@
   .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
 
   /* ---------- header ---------- */
-  .site-header { padding: 1.25rem 0 0.25rem; }
+  .site-header { padding: 1rem 0 0.25rem; }
   .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; }
   .brand svg { display: block; }
 
   /* ---------- hero ---------- */
-  .hero { padding: 1.75rem 0 2.5rem; }
-  .hero__title { font-size: 2.0625rem; }
-  .hero__sub { color: var(--ink-soft); font-size: 1.125rem; margin-bottom: 1.75rem; }
+  /* Hero spacing is deliberately tight on mobile: the price anchor + email +
+     qualifying question all have to clear the fold on a 390x745 phone. */
+  .hero { padding: 1.125rem 0 2.5rem; }
+  .hero__title { font-size: 1.9375rem; }
+  .hero__sub { color: var(--ink-soft); font-size: 1.125rem; margin-bottom: 1.25rem; }
 
   /* ---------- sections ---------- */
   section { padding: 2.5rem 0; }
@@ -127,10 +183,27 @@
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 1.25rem;
+    padding: 1.125rem;
     box-shadow: 0 1px 2px rgba(38,35,31,0.04);
   }
-  .field { margin-bottom: 0.875rem; }
+  /* ---------- founding-member price anchor ---------- */
+  .offer {
+    margin: -0.25rem 0 0.875rem;
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .offer__badge {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--accent-dk); background: var(--accent-bg);
+    border-radius: 999px; padding: 0.25rem 0.625rem;
+    margin-bottom: 0.5rem;
+  }
+  .offer__price { font-size: 1.1875rem; line-height: 1.3; margin: 0 0 0.3125rem; }
+  .offer__price strong { font-size: 1.4375rem; font-weight: 800; letter-spacing: -0.02em; }
+  .offer__note { font-size: 0.875rem; line-height: 1.45; color: var(--ink-soft); margin: 0; }
+
+  .field { margin-bottom: 0.75rem; }
   .field label { display: block; font-size: 0.9375rem; font-weight: 600; margin-bottom: 0.375rem; }
   .field input[type="email"], .field select {
     width: 100%;
@@ -140,8 +213,8 @@
     background: var(--surface);
     border: 1px solid #CFC5B6;
     border-radius: 10px;
-    padding: 0.8125rem 0.875rem;
-    min-height: 3rem;
+    padding: 0.75rem 0.875rem;
+    min-height: 2.875rem;
   }
   .field select {
     appearance: none; -webkit-appearance: none;
@@ -196,8 +269,13 @@
     .hero__title { font-size: 2.75rem; }
     .hero__sub { font-size: 1.1875rem; }
     .hero { padding: 2.5rem 0 3.5rem; }
+    .hero__sub { margin-bottom: 1.75rem; }
     section { padding: 3.5rem 0; }
     .form-card { padding: 1.75rem; }
+    .field { margin-bottom: 0.875rem; }
+    .offer { margin-bottom: 1.25rem; padding-bottom: 1.25rem; }
+    .offer__price { font-size: 1.375rem; }
+    .offer__price strong { font-size: 1.625rem; }
     .props { gap: 1.75rem; }
   }
 
@@ -226,24 +304,6 @@
     <div class="wrap">
       <h1 class="hero__title" id="headline">You shouldn&rsquo;t have to be the only one who knows everything.</h1>
 
-      <!-- ============================================================
-           HEADLINE A/B TEST — change ACTIVE_VARIANT to 'A', 'B' or 'C'.
-           This runs inline, right after the <h1>, so the swap happens
-           before first paint (no flash). Keep the three strings in sync
-           with the ad angles in docs/facebook-ads-pack.md:
-             A = "Overwhelm" ad   B = "Source of truth" ad   C = "Siblings" ad
-           ============================================================ -->
-      <script>
-        var HEADLINES = {
-          A: "You shouldn’t have to be the only one who knows everything.",
-          B: "Everything about Mom and Dad’s care, finally in one place.",
-          C: "Stop being your family’s on-call answering service."
-        };
-        var ACTIVE_VARIANT = 'A'; // <-- change to 'B' or 'C' to swap the headline
-
-        document.getElementById('headline').textContent = HEADLINES[ACTIVE_VARIANT];
-      </script>
-
       <p class="hero__sub">
         Kinkeep turns the scattered mess of your parent&rsquo;s care &mdash; medications, doctors,
         appointments, updates &mdash; into one shared record your whole family can actually see.
@@ -252,6 +312,16 @@
 
       <!-- FORM: hero -->
       <div class="form-card">
+        <!-- Founding-member price anchor. Text comes from KINKEEP.OFFER in <head>;
+             the static copy here is the no-JS fallback — keep the two in step. -->
+        <div class="offer" data-offer>
+          <span class="offer__badge" data-offer-badge>Founding Member Offer</span>
+          <p class="offer__price">Lock in <strong data-offer-price>$99</strong>
+            <span data-offer-period>for your first year</span>.</p>
+          <p class="offer__note" data-offer-anchor>Standard pricing will be $15/month.
+            Founder pricing closes when the first group fills.</p>
+        </div>
+
         <div data-form-panel>
           <form data-lead-form id="form-hero">
             <div class="field">
@@ -279,12 +349,17 @@
             <input type="hidden" name="utm_content">
             <input type="hidden" name="utm_term">
             <input type="hidden" name="fbclid">
+            <!-- Which offer this visitor saw — set from KINKEEP.OFFER.id.
+                 Without it you cannot tell price-shown leads from no-price leads. -->
+            <input type="hidden" name="offer">
 
             <button type="submit" class="btn">Get early access</button>
           </form>
 
           <p class="form-note">
-            We&rsquo;re onboarding a small group of family caregivers now. Add your email and we&rsquo;ll reach out.
+            <span data-price-gated><strong>No payment today.</strong> </span>We&rsquo;re onboarding a small
+            group of family caregivers now. Add your email and we&rsquo;ll reach out<span data-price-gated>
+            &mdash; founders hear from us first</span>.
           </p>
           <p class="trust">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -296,8 +371,15 @@
           <svg class="confirm__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg>
           <p><strong>You&rsquo;re on the list.</strong>
           We&rsquo;ll be in touch soon &mdash; thank you for trusting us with something this personal.</p>
+          <p data-price-gated>We&rsquo;ll email you before founder pricing opens. Nothing is charged
+          until you say yes.</p>
         </div>
       </div>
+
+      <!-- Applies the headline variant + offer copy to everything parsed so far.
+           Sitting here (not at the end of <body>) means the hero is correct before
+           first paint. It runs again at the bottom for the second CTA. -->
+      <script>applyKinkeepCopy(document);</script>
     </div>
   </section>
 
@@ -374,6 +456,16 @@
 
       <!-- FORM: bottom CTA -->
       <div class="form-card">
+        <!-- Founding-member price anchor. Text comes from KINKEEP.OFFER in <head>;
+             the static copy here is the no-JS fallback — keep the two in step. -->
+        <div class="offer" data-offer>
+          <span class="offer__badge" data-offer-badge>Founding Member Offer</span>
+          <p class="offer__price">Lock in <strong data-offer-price>$99</strong>
+            <span data-offer-period>for your first year</span>.</p>
+          <p class="offer__note" data-offer-anchor>Standard pricing will be $15/month.
+            Founder pricing closes when the first group fills.</p>
+        </div>
+
         <div data-form-panel>
           <form data-lead-form id="form-cta">
             <div class="field">
@@ -399,12 +491,17 @@
             <input type="hidden" name="utm_content">
             <input type="hidden" name="utm_term">
             <input type="hidden" name="fbclid">
+            <!-- Which offer this visitor saw — set from KINKEEP.OFFER.id.
+                 Without it you cannot tell price-shown leads from no-price leads. -->
+            <input type="hidden" name="offer">
 
             <button type="submit" class="btn">Get early access</button>
           </form>
 
           <p class="form-note">
-            We&rsquo;re onboarding a small group of family caregivers now. Add your email and we&rsquo;ll reach out.
+            <span data-price-gated><strong>No payment today.</strong> </span>We&rsquo;re onboarding a small
+            group of family caregivers now. Add your email and we&rsquo;ll reach out<span data-price-gated>
+            &mdash; founders hear from us first</span>.
           </p>
           <p class="trust">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -416,6 +513,8 @@
           <svg class="confirm__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg>
           <p><strong>You&rsquo;re on the list.</strong>
           We&rsquo;ll be in touch soon &mdash; thank you for trusting us with something this personal.</p>
+          <p data-price-gated>We&rsquo;ll email you before founder pricing opens. Nothing is charged
+          until you say yes.</p>
         </div>
       </div>
     </div>
@@ -426,6 +525,9 @@
   <div class="wrap">
     <p><strong>Kinkeep</strong></p>
     <p>This is an early-access product in development. Kinkeep is not a medical service and does not provide medical advice.</p>
+    <p data-price-gated>Founder pricing is our planned launch pricing and isn&rsquo;t final. Joining the
+    list costs nothing and commits you to nothing &mdash; we&rsquo;ll confirm the price with you before
+    anyone is ever charged.</p>
     <p><a href="#" rel="nofollow">Privacy</a></p>
   </div>
 </footer>
@@ -439,9 +541,13 @@
      Replace the placeholder with the URL from
      docs/lead-capture.md → Option 1 → step 3.
      ========================================================== */
-  var SCRIPT_URL = 'PASTE_APPS_SCRIPT_EXEC_URL';
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz9snHww9XlxfzJx5TjOrT9tkqt6PlXOjN9D6UyCJQl62qaMKiKA5583j-Egq5bdQA-kA/exec';
 
   var ATTRIBUTION_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+
+  /* ---- 0. Apply headline + offer copy to the rest of the page
+     (the hero was already done inline, before first paint). ---- */
+  applyKinkeepCopy(document);
 
   /* ---- 1. Fill hidden attribution fields from the query string ----
      No localStorage/sessionStorage — values live in the DOM only. */
@@ -452,6 +558,13 @@
     document.querySelectorAll('input[name="' + key + '"]').forEach(function (input) {
       input.value = value;
     });
+  });
+
+  /* Stamp which offer this visitor actually saw, so price-shown and
+     no-price leads stay distinguishable in the Sheet. */
+  var offerId = KINKEEP.SHOW_PRICING ? KINKEEP.OFFER.id : 'no_price';
+  document.querySelectorAll('input[name="offer"]').forEach(function (input) {
+    input.value = offerId;
   });
 
   /* ---- 2. Meta Lead event (no-op until the Pixel block in <head> is live) ---- */

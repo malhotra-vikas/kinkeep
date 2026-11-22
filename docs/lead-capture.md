@@ -15,7 +15,7 @@ You don't want another product like Formspree just yet. Fair. Here are the alter
 Uses only your Google account. Your custom HTML form POSTs to a Google-hosted script URL that appends each lead to a sheet.
 
 ### Set up (once)
-1. Create a Google Sheet named `Kinkeep Leads`. Add a tab called `Leads` with headers: `timestamp | email | caring_status | utm_source | utm_medium | utm_campaign | utm_content | utm_term | fbclid | offer`.
+1. Create a Google Sheet named `The Care File Leads`. Add a tab called `Leads` with headers: `timestamp | email | caring_status | utm_source | utm_medium | utm_campaign | utm_content | utm_term | fbclid | offer`.
 
 > `fbclid` and `offer` are the last two columns. `offer` records which price anchor the visitor saw (`founder_99_first_year`, or `no_price` when `SHOW_PRICING` is off) — without it you cannot compare the price-shown and no-price arms of the test.
 2. In the Sheet: **Extensions → Apps Script**. Paste this:
@@ -100,7 +100,7 @@ Genuinely no account. You point the form at your email; the first submission sen
   <input type="email" name="email" required>
   <select name="caring_status" required> ...same options... </select>
   <input type="hidden" name="utm_source"><!-- + the other utm_* hidden fields -->
-  <input type="hidden" name="_subject" value="New Kinkeep early-access lead">
+  <input type="hidden" name="_subject" value="New The Care File early-access lead">
   <input type="hidden" name="_captcha" value="false">
   <input type="hidden" name="_next" value="https://YOUR_DOMAIN/thanks.html"> <!-- optional redirect -->
   <button type="submit">Get early access</button>

@@ -1,4 +1,4 @@
-# Kinkeep — Facebook (Meta) Ads Pack
+# The Care File — Facebook (Meta) Ads Pack
 
 **Goal of this spend:** find out whether we can reach a qualified caregiver (a "Diane") and get her onto the early-access list at a cost that could ever support a real business. The output is **cost-per-qualified-lead, broken down by ad angle and audience.**
 
@@ -46,7 +46,7 @@ Each ad = **Primary text + Headline + Description + image**. These map to the th
 ### Ad 1 — "Overwhelm" (pairs with landing Variant A)
 - **Primary text:**
   "If you've become the one who keeps track of everything for Mom or Dad — the meds, the doctors, the endless appointments — you know how heavy it gets carrying it alone.
-  Kinkeep puts it all in one shared place your whole family can see, so you're not the only one who knows everything.
+  The Care File puts it all in one shared place your whole family can see, so you're not the only one who knows everything.
   Join the early-access list 👇"
 - **Headline:** You shouldn't be the only one who knows everything.
 - **Description:** One shared record for your parent's care.
@@ -55,14 +55,14 @@ Each ad = **Primary text + Headline + Description + image**. These map to the th
 - **Primary text:**
   "The discharge papers. The pill bottles. Four different doctor portals with four different passwords.
   Caring for an aging parent means keeping track of a hundred things at once — usually in your head.
-  Kinkeep turns that scattered mess into one clear record: always current, always shared with your family. Get early access 👇"
+  The Care File turns that scattered mess into one clear record: always current, always shared with your family. Get early access 👇"
 - **Headline:** Everything about Mom & Dad's care, in one place.
 - **Description:** Meds, doctors, appointments — finally organized.
 
 ### Ad 3 — "Sibling coordination" (pairs with Variant C)
 - **Primary text:**
   "Tired of being your family's 'how's Dad doing?' hotline?
-  Kinkeep keeps your siblings in the loop automatically — everyone sees the same updates, so you're not repeating yourself over text at 9pm.
+  The Care File keeps your siblings in the loop automatically — everyone sees the same updates, so you're not repeating yourself over text at 9pm.
   Join the early-access list 👇"
 - **Headline:** Stop being your family's on-call answering service.
 - **Description:** Keep siblings updated, without the endless texts.
@@ -88,7 +88,7 @@ You need one image per ad. Keep it cheap and warm — this audience distrusts gl
 In each ad, fill the **"URL parameters" / "Website URL" tracking** field so every click carries its source to the landing page (where the hidden form fields capture it). Use this scheme:
 
 ```
-utm_source=facebook&utm_medium=paid_social&utm_campaign=kinkeep_earlyaccess&utm_content=ANGLE_AUDIENCE
+utm_source=facebook&utm_medium=paid_social&utm_campaign=carefile_earlyaccess&utm_content=ANGLE_AUDIENCE
 ```
 
 Set `utm_content` per ad so you can tell angles and audiences apart, e.g.:
@@ -99,7 +99,7 @@ Set `utm_content` per ad so you can tell angles and audiences apart, e.g.:
 (You can also use Meta dynamic params like `utm_content={{ad.name}}` if you name ads consistently.)
 
 **Naming convention** (so the report is readable):
-- Campaign: `Kinkeep | EarlyAccess | Leads`
+- Campaign: `The Care File | EarlyAccess | Leads`
 - Ad sets: `A_Interest_W45-60_US` and `B_Broad_W45-60_US`
 - Ads: `Overwhelm`, `SourceOfTruth`, `Siblings`
 
@@ -107,8 +107,8 @@ Set `utm_content` per ad so you can tell angles and audiences apart, e.g.:
 
 ## 5. Step-by-step setup in Meta Ads Manager
 
-1. **Prereqs:** a Facebook Page for Kinkeep, a Meta Business account, the **Meta Pixel installed on the landing page** with a **`Lead` event on form submit** (the landing-page prompt already asks for this). Verify the pixel fires using the Meta Pixel Helper Chrome extension before spending a dollar.
-2. **Create campaign** → objective **Leads** → name it `Kinkeep | EarlyAccess | Leads` → turn **Advantage Campaign Budget ON**, set **$70/day**.
+1. **Prereqs:** a Facebook Page for The Care File, a Meta Business account, the **Meta Pixel installed on the landing page** with a **`Lead` event on form submit** (the landing-page prompt already asks for this). Verify the pixel fires using the Meta Pixel Helper Chrome extension before spending a dollar.
+2. **Create campaign** → objective **Leads** → name it `The Care File | EarlyAccess | Leads` → turn **Advantage Campaign Budget ON**, set **$70/day**.
 3. **Ad Set A** → Conversion location **Website** → Pixel selected → Performance goal **"Maximize landing page views"** (switch to conversions later) → set audience (A_Interest above) → placements Advantage+ → save.
 4. **Duplicate Ad Set A → Ad Set B**, change the audience to Broad (remove detailed targeting), rename.
 5. **Build 3 ads in each ad set** using the copy + images above; paste the UTM string into the URL parameters field (unique `utm_content` per ad); set the CTA button.

@@ -1,14 +1,14 @@
-# Landing Page Generation Prompt — Kinkeep (Caregiver Validation Test)
+# Landing Page Generation Prompt — The Care File (Caregiver Validation Test)
 
 > Paste everything below into your AI website builder (v0, Lovable, Bolt, Framer AI, etc.).
-> Working product name: **Kinkeep** (easy to swap if you change it — it appears as `Kinkeep` throughout).
+> Working product name: **The Care File** (easy to swap if you change it — it appears as `The Care File` throughout).
 > Deploy target: Railway. Lead capture: Google Apps Script → Google Sheet (no new SaaS). See `lead-capture.md` and the form section below.
 
 ---
 
 ## ROLE & OBJECTIVE
 
-You are a senior conversion copywriter and front-end engineer. Build a single-page, mobile-first landing page for an early-stage product called **Kinkeep**.
+You are a senior conversion copywriter and front-end engineer. Build a single-page, mobile-first landing page for an early-stage product called **The Care File**.
 
 This page is **not a marketing site — it is a validation experiment.** Its only job is to measure whether we can acquire a specific type of user affordably from paid ads (Meta / Facebook). Success = a visitor gives us their email AND answers one qualifying question. Optimize every decision for **conversion of the right person**, not for looking impressive. Keep it fast, focused, and honest (this is early access — do not imply a finished product or invent testimonials).
 
@@ -20,7 +20,7 @@ The primary user is **"Diane" — a 45–55-year-old adult daughter, working ful
 
 ## CORE MESSAGE / POSITIONING
 
-Kinkeep turns the scattered mess of a parent's care — medications, doctors, appointments, updates — into **one shared, always-current record the whole family can see**, so the lead caregiver stops being the single point of failure and carrying it all alone.
+The Care File turns the scattered mess of a parent's care — medications, doctors, appointments, updates — into **one shared, always-current record the whole family can see**, so the lead caregiver stops being the single point of failure and carrying it all alone.
 
 ## COPY TO USE (use this copy — do not rewrite the substance; you may lightly polish for rhythm)
 
@@ -31,7 +31,7 @@ Kinkeep turns the scattered mess of a parent's care — medications, doctors, ap
 - **Variant C (sibling coordination):** "Stop being your family's on-call answering service."
 
 ### Subheadline (same for all variants):
-"Kinkeep turns the scattered mess of your parent's care — medications, doctors, appointments, updates — into one shared record your whole family can actually see. So you're not carrying it alone."
+"The Care File turns the scattered mess of your parent's care — medications, doctors, appointments, updates — into one shared record your whole family can actually see. So you're not carrying it alone."
 
 ### Three value props (icon + short heading + one line each):
 1. **One record, always current.** Meds, conditions, doctors, insurance — all in one place. Snap a photo of the discharge papers and we organize it for you.
@@ -71,7 +71,7 @@ Keep the form to **email + this one required question only.** Do not add more fi
 3. **Three value props** (from copy above).
 4. **How it works** (3 steps).
 5. **Second CTA** — repeat the email + qualifier form at the bottom (same fields, same behavior).
-6. **Minimal footer** — Kinkeep, a placeholder privacy link, and a plain-language "This is an early-access product in development" note.
+6. **Minimal footer** — The Care File, a placeholder privacy link, and a plain-language "This is an early-access product in development" note.
 
 ## DESIGN DIRECTION
 

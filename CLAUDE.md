@@ -1,9 +1,9 @@
-# CLAUDE.md — Kinkeep project context
+# CLAUDE.md — The Care File project context
 
 Read this first, then skim `docs/` before doing work. This file orients you; the docs have the detail.
 
 ## What this is
-**Kinkeep** — an early-stage product idea: one shared, always-current record for a family caring for an aging parent, so the lead caregiver isn't the only one who knows everything.
+**The Care File** — an early-stage product idea: one shared, always-current record for a family caring for an aging parent, so the lead caregiver isn't the only one who knows everything.
 
 **We are NOT building the product yet.** Current stage is **demand validation**. This week's only goal: ship a landing page + run ~$500 of Meta ads to measure **cost per qualified lead**. Every technical choice should serve "get a live, fast, tracked landing page," not "build a scalable app."
 
@@ -32,7 +32,7 @@ Build the landing page in `landing/` per `docs/landing-page-prompt.md`. Specific
 - Don't invent testimonials, logos, press, or user counts. It's honest early access.
 - Don't make medical claims or imply medical advice.
 - Don't add a login or a dashboard — it's a pre-product waitlist.
-- **Pricing IS shown** (changed 2026-07-28): the page carries a "Founding Member Offer" price anchor — **$99 for your first year, standard $15/month** — modelled on interpretis.ai. This is a *price-anchored waitlist*: we state the price to qualify for willingness-to-pay, but **we take no money and there is no checkout**. Do not add a payment button, Stripe link, or pre-pay flow without asking. Live in `KINKEEP.OFFER` in `landing/index.html`; `SHOW_PRICING:false` reverts to a no-price page and stamps those leads `no_price`.
+- **Pricing IS shown** (changed 2026-07-28): the page carries a "Founding Member Offer" price anchor — **$99 for your first year, standard $15/month** — modelled on interpretis.ai. This is a *price-anchored waitlist*: we state the price to qualify for willingness-to-pay, but **we take no money and there is no checkout**. Do not add a payment button, Stripe link, or pre-pay flow without asking. Live in `CAREFILE.OFFER` in `landing/index.html`; `SHOW_PRICING:false` reverts to a no-price page and stamps those leads `no_price`.
 - Don't add form fields beyond email + the one qualifying question.
 - Don't commit secrets (pixel IDs tied to accounts, tokens) or real lead data — `.gitignore` already covers `.env` and `leads.*`.
 - Keep the ad promise and the page promise identical (the three angles in `facebook-ads-pack.md` map 1:1 to the three page headlines) — mismatch raises ad cost.

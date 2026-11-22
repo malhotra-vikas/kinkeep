@@ -1,4 +1,4 @@
-# Kinkeep — where we are
+# The Care File — where we are
 
 **Updated:** 28 July 2026, end of day.
 **Read this first when resuming.** It says what's built, what's blocking launch, and how to pick up.
@@ -53,8 +53,9 @@ Claude to do it; it's a short change to `package.json` plus one script.
 `landing/privacy.html:167` and `:186` both read `PASTE_CONTACT_EMAIL`. A privacy policy with no
 working contact address is not a functioning privacy policy, and ad review notices.
 
-**Decided:** the site's address is **`contact@<domain>`**, on free tiers. Blocked on the domain,
-which isn't purchased yet (candidates: `kinkeep.com` / `kinkeep.co` / `getkinkeep.com`).
+**Decided:** the domain is **`thecarefile.com`** (chosen 2026-07-31, confirmed available at the
+registry) and the site's address is **`contact@thecarefile.com`**, on free tiers. Still to do:
+actually buy the domain.
 
 Order of operations:
 1. **Buy the domain**, then point its nameservers at **Cloudflare** (free plan).
@@ -132,7 +133,7 @@ window — at wide window widths the ≥640px styles apply and you get the deskt
 | Meta Pixel | `landing/index.html:14, 30, 34` (block is lines 20–35) |
 | Headline variant | `landing/index.html:63` — `ACTIVE_VARIANT` |
 | Price on/off | `landing/index.html:75` — `SHOW_PRICING` |
-| Offer copy + price | `landing/index.html` — `KINKEEP.OFFER` |
+| Offer copy + price | `landing/index.html` — `CAREFILE.OFFER` |
 | Privacy contact | `landing/privacy.html:167, 186` |
 | Google Sheet | `1QER7WXqiatvMx5wWO7iNbdT0BT0WmDWVPKDODE6CzSk`, tab `Leads` |
 

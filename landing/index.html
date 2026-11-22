@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kinkeep — one shared record for your parent's care</title>
-<meta name="description" content="Kinkeep turns the scattered mess of your parent's care — medications, doctors, appointments, updates — into one shared record your whole family can see.">
+<title>The Care File — one shared record for your parent's care</title>
+<meta name="description" content="The Care File turns the scattered mess of your parent's care — medications, doctors, appointments, updates — into one shared record your whole family can see.">
 <meta name="theme-color" content="#FBF8F4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234A6B5D'/%3E%3Cpath d='M11 9v14M11 16l8-7M11 16l8 7' stroke='%23FBF8F4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 
@@ -52,11 +52,11 @@
 
 <!-- ============================================================
      COPY / OFFER CONFIG — the only place to edit for A/B tests.
-     Everything below is applied by applyKinkeepCopy() so the page
+     Everything below is applied by applyCareFileCopy() so the page
      never has two sources of truth for a headline or a price.
      ============================================================ -->
 <script>
-  var KINKEEP = {
+  var CAREFILE = {
     /* Headline test. Keep in sync with the ad angles in
        docs/facebook-ads-pack.md:
          A = "Overwhelm"   B = "Source of truth"   C = "Siblings"  */
@@ -82,24 +82,24 @@
     }
   };
 
-  function applyKinkeepCopy(root) {
+  function applyCareFileCopy(root) {
     var h = root.getElementById && root.getElementById('headline');
-    if (h) { h.textContent = KINKEEP.HEADLINES[KINKEEP.ACTIVE_VARIANT]; }
+    if (h) { h.textContent = CAREFILE.HEADLINES[CAREFILE.ACTIVE_VARIANT]; }
 
     root.querySelectorAll('[data-offer]').forEach(function (block) {
-      if (!KINKEEP.SHOW_PRICING) { block.hidden = true; return; }
+      if (!CAREFILE.SHOW_PRICING) { block.hidden = true; return; }
       var set = function (sel, text) {
         var el = block.querySelector(sel);
         if (el) { el.textContent = text; }
       };
-      set('[data-offer-badge]',  KINKEEP.OFFER.badge);
-      set('[data-offer-price]',  KINKEEP.OFFER.price);
-      set('[data-offer-period]', KINKEEP.OFFER.period);
-      set('[data-offer-anchor]', KINKEEP.OFFER.anchor);
+      set('[data-offer-badge]',  CAREFILE.OFFER.badge);
+      set('[data-offer-price]',  CAREFILE.OFFER.price);
+      set('[data-offer-period]', CAREFILE.OFFER.period);
+      set('[data-offer-anchor]', CAREFILE.OFFER.anchor);
     });
 
     root.querySelectorAll('[data-price-gated]').forEach(function (el) {
-      el.hidden = !KINKEEP.SHOW_PRICING;
+      el.hidden = !CAREFILE.SHOW_PRICING;
     });
   }
 </script>
@@ -293,7 +293,7 @@
         <rect width="32" height="32" rx="8" fill="#41614F"></rect>
         <path d="M11 9v14M11 16l8-7M11 16l8 7" stroke="#FBF8F4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
       </svg>
-      Kinkeep
+      The Care File
     </span>
   </div>
 </header>
@@ -305,14 +305,14 @@
       <h1 class="hero__title" id="headline">You shouldn&rsquo;t have to be the only one who knows everything.</h1>
 
       <p class="hero__sub">
-        Kinkeep turns the scattered mess of your parent&rsquo;s care &mdash; medications, doctors,
+        The Care File turns the scattered mess of your parent&rsquo;s care &mdash; medications, doctors,
         appointments, updates &mdash; into one shared record your whole family can actually see.
         So you&rsquo;re not carrying it alone.
       </p>
 
       <!-- FORM: hero -->
       <div class="form-card">
-        <!-- Founding-member price anchor. Text comes from KINKEEP.OFFER in <head>;
+        <!-- Founding-member price anchor. Text comes from CAREFILE.OFFER in <head>;
              the static copy here is the no-JS fallback — keep the two in step. -->
         <div class="offer" data-offer>
           <span class="offer__badge" data-offer-badge>Founding Member Offer</span>
@@ -349,7 +349,7 @@
             <input type="hidden" name="utm_content">
             <input type="hidden" name="utm_term">
             <input type="hidden" name="fbclid">
-            <!-- Which offer this visitor saw — set from KINKEEP.OFFER.id.
+            <!-- Which offer this visitor saw — set from CAREFILE.OFFER.id.
                  Without it you cannot tell price-shown leads from no-price leads. -->
             <input type="hidden" name="offer">
 
@@ -379,7 +379,7 @@
       <!-- Applies the headline variant + offer copy to everything parsed so far.
            Sitting here (not at the end of <body>) means the hero is correct before
            first paint. It runs again at the bottom for the second CTA. -->
-      <script>applyKinkeepCopy(document);</script>
+      <script>applyCareFileCopy(document);</script>
     </div>
   </section>
 
@@ -403,7 +403,7 @@
   <!-- ===================== VALUE PROPS ===================== -->
   <section aria-labelledby="props-title">
     <div class="wrap">
-      <h2 id="props-title">What Kinkeep does</h2>
+      <h2 id="props-title">What The Care File does</h2>
       <ul class="props">
         <li class="prop">
           <span class="prop__icon" aria-hidden="true">
@@ -456,7 +456,7 @@
 
       <!-- FORM: bottom CTA -->
       <div class="form-card">
-        <!-- Founding-member price anchor. Text comes from KINKEEP.OFFER in <head>;
+        <!-- Founding-member price anchor. Text comes from CAREFILE.OFFER in <head>;
              the static copy here is the no-JS fallback — keep the two in step. -->
         <div class="offer" data-offer>
           <span class="offer__badge" data-offer-badge>Founding Member Offer</span>
@@ -491,7 +491,7 @@
             <input type="hidden" name="utm_content">
             <input type="hidden" name="utm_term">
             <input type="hidden" name="fbclid">
-            <!-- Which offer this visitor saw — set from KINKEEP.OFFER.id.
+            <!-- Which offer this visitor saw — set from CAREFILE.OFFER.id.
                  Without it you cannot tell price-shown leads from no-price leads. -->
             <input type="hidden" name="offer">
 
@@ -523,8 +523,8 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><strong>Kinkeep</strong></p>
-    <p>This is an early-access product in development. Kinkeep is not a medical service and does not provide medical advice.</p>
+    <p><strong>The Care File</strong></p>
+    <p>This is an early-access product in development. The Care File is not a medical service and does not provide medical advice.</p>
     <p data-price-gated>Founder pricing is our planned launch pricing and isn&rsquo;t final. Joining the
     list costs nothing and commits you to nothing &mdash; we&rsquo;ll confirm the price with you before
     anyone is ever charged.</p>
@@ -547,7 +547,7 @@
 
   /* ---- 0. Apply headline + offer copy to the rest of the page
      (the hero was already done inline, before first paint). ---- */
-  applyKinkeepCopy(document);
+  applyCareFileCopy(document);
 
   /* ---- 1. Fill hidden attribution fields from the query string ----
      No localStorage/sessionStorage — values live in the DOM only. */
@@ -562,7 +562,7 @@
 
   /* Stamp which offer this visitor actually saw, so price-shown and
      no-price leads stay distinguishable in the Sheet. */
-  var offerId = KINKEEP.SHOW_PRICING ? KINKEEP.OFFER.id : 'no_price';
+  var offerId = CAREFILE.SHOW_PRICING ? CAREFILE.OFFER.id : 'no_price';
   document.querySelectorAll('input[name="offer"]').forEach(function (input) {
     input.value = offerId;
   });

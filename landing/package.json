@@ -1,8 +1,8 @@
 {
-  "name": "kinkeep-landing",
+  "name": "carefile-landing",
   "version": "1.0.0",
   "private": true,
-  "description": "Kinkeep early-access landing page (static, validation test)",
+  "description": "The Care File early-access landing page (static, validation test)",
   "scripts": {
     "start": "serve . -l ${PORT:-3000}"
   },

@@ -1,8 +1,8 @@
-# Kinkeep — Launch Week Runbook
+# The Care File — Launch Week Runbook
 
 **This week's goal:** get a live landing page on Railway, drive ~$500 of Meta traffic to it, and come out with a real **cost-per-qualified-lead** number (plus which message angle wins). Building the *product* is not this week's job — validating demand is.
 
-**Working name:** Kinkeep · **Host:** Railway · **Ads:** Meta/Facebook · **Leads:** Google Apps Script → Google Sheet (no new SaaS — see `lead-capture.md`)
+**Working name:** The Care File · **Host:** Railway · **Ads:** Meta/Facebook · **Leads:** Google Apps Script → Google Sheet (no new SaaS — see `lead-capture.md`)
 
 ---
 
@@ -21,10 +21,10 @@
 
 ## Monday — accounts + page
 
-1. **Lock the name + domain.** Confirm you're happy with **Kinkeep** (alternatives in the chat). Check domain availability (kinkeep.com or kinkeep.co / getkinkeep.com) and buy one — you'll point it at Railway on Tuesday.
+1. **Lock the name + domain.** ✅ Name is **The Care File**, domain is **`thecarefile.com`** (chosen 2026-07-31). Buy it at Cloudflare and point the nameservers there — you'll point it at Railway on Tuesday.
 2. **Set up lead capture** (recommended below — no new product). Create the Google Sheet + Apps Script web app from `lead-capture.md` and copy its `/exec` URL.
 3. **Generate the landing page** by pasting the `landing-page-prompt.md` brief into your AI builder (v0 / Lovable / Bolt). Paste your Formspree endpoint where the prompt marks the placeholder. Download/export the project or push it to a GitHub repo.
-4. **Create the Facebook Page** for Kinkeep (needed to run ads) and a Meta Business account if you don't have one.
+4. **Create the Facebook Page** for The Care File (needed to run ads) and a Meta Business account if you don't have one.
 5. **Create the Meta Pixel** in Events Manager; copy the pixel ID for tomorrow.
 
 ### Recommended lead capture: **Google Apps Script → Google Sheet** (no new product)
@@ -48,7 +48,7 @@ Railway deploys straight from a GitHub repo. Two cases depending on what your AI
 1. Put the files in a repo with a tiny `package.json` so Railway knows how to serve it:
    ```json
    {
-     "name": "kinkeep-landing",
+     "name": "carefile-landing",
      "scripts": { "start": "npx serve -s . -l $PORT" }
    }
    ```
@@ -56,7 +56,7 @@ Railway deploys straight from a GitHub repo. Two cases depending on what your AI
 3. Confirm the live URL loads.
 
 **Custom domain:**
-1. Railway → your service → **Settings → Networking → Custom Domain** → enter `kinkeep.com` (or `www.`).
+1. Railway → your service → **Settings → Networking → Custom Domain** → enter `thecarefile.com` (or `www.`).
 2. Railway shows a **CNAME** target. Add that CNAME at your domain registrar's DNS.
 3. Wait for it to verify (minutes to a couple hours); Railway issues HTTPS automatically. Use the custom domain in your ads (looks trustworthy; UTMs still work).
 

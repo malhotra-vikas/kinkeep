@@ -11,7 +11,7 @@ Generate the page using the brief in `../docs/landing-page-prompt.md` (v0 / Lova
 
 ```json
 {
-  "name": "kinkeep-landing",
+  "name": "carefile-landing",
   "version": "1.0.0",
   "scripts": {
     "start": "serve . -l ${PORT:-3000}"

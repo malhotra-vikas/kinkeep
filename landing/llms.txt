@@ -1,0 +1,12 @@
+# The Care File
+
+> One shared, always-current record for a family caring for an aging
+> parent: medications, doctors, appointments and updates in one place the
+> whole family can see.
+
+The Care File is in early access. There is a waitlist and no product
+login yet.
+
+## Pages
+- Home and early-access signup: https://kinkeep.turtleaitech.com/
+- Privacy: https://kinkeep.turtleaitech.com/privacy

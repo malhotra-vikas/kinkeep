@@ -128,7 +128,7 @@ By Sunday you should be able to answer:
 - [ ] `contact@<domain>` forwarding live — Cloudflare Email Routing (preferred) or ImprovMX free tier
 - [ ] Test email sent to `contact@` and confirmed received
 - [ ] **Apps Script URL rotated** — the current one is committed to a public repo
-- [ ] `PASTE_CONTACT_EMAIL` replaced in `landing/privacy.html` (2 places)
+- [x] `PASTE_CONTACT_EMAIL` replaced in `landing/privacy.html` (2 places)
 - [ ] Deployed on Railway (root directory = `landing`); custom domain live with HTTPS
 - [ ] Meta Pixel fires; `Lead` event fires on submit (verified with Pixel Helper)
 - [ ] Facebook Page + Business account + Pixel ready

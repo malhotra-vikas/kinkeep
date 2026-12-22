@@ -50,8 +50,8 @@ Follows from 1. Needs a small start-time substitution step so `landing/index.htm
 Claude to do it; it's a short change to `package.json` plus one script.
 
 ### 3. Domain + `contact@` email, then fill it into the privacy page
-`landing/privacy.html:167` and `:186` both read `PASTE_CONTACT_EMAIL`. A privacy policy with no
-working contact address is not a functioning privacy policy, and ad review notices.
+Since 2026-12-22 the privacy page uses `vikasm@turtleaitech.com` in both places, so it has a
+working contact address. The steps below move it to the product's own address later.
 
 **Decided:** the domain is **`thecarefile.com`** (chosen 2026-07-31, confirmed available at the
 registry) and the site's address is **`contact@thecarefile.com`**, on free tiers. Still to do:
@@ -69,7 +69,7 @@ Order of operations:
 3. **Send a real test email to `contact@`** and confirm it arrives. Don't skip this: a privacy
    policy pointing at an address that silently bounces is worse than no address, because you'd
    never learn that someone asked to be deleted.
-4. **Then** replace `PASTE_CONTACT_EMAIL` in both places in `landing/privacy.html`.
+4. **Then** swap the address in both places in `landing/privacy.html`.
 
 ### 4. Meta Pixel ID
 `landing/index.html:30` and `:34`. Paste the numeric ID **and uncomment lines 20–35**. Without

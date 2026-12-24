@@ -23,7 +23,9 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  "@id": "https://kinkeep.turtleaitech.com/#app",
   "name": "The Care File",
+  "alternateName": "KinKeep",
   "url": "https://kinkeep.turtleaitech.com/",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Web",
@@ -35,6 +37,62 @@
     "name": "Turtle-Ai Tech",
     "url": "https://www.turtleaitech.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who is The Care File for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Anyone who has become the one keeping track of a parent's care, and wants the rest of the family to see what they see."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What goes in the record?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Medications, conditions, doctors, insurance, appointments and updates, all in one place. You can snap a photo of the discharge papers and we organize it for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my brothers and sisters see it too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Everyone in the family sees the same updates, so you don't have to explain it all over again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. The Care File is still in development and there's no app to sign in to. We're onboarding a small group of family caregivers first. Add your email and we'll reach out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much will it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Founding members lock in $99 for the first year. Standard pricing will be $15/month. That's our planned launch pricing and it isn't final. Joining the list costs nothing, and we'll confirm the price with you before anyone is charged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it give medical advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The Care File is not a medical service and does not provide medical advice."
+      }
+    }
+  ]
 }
 </script>
 
@@ -207,6 +265,10 @@
   }
   .step p { color: var(--ink-soft); font-size: 1rem; margin: 0; }
   .step strong { color: var(--ink); }
+
+  /* ---------- faq ---------- */
+  .faq { display: grid; gap: 1.5rem; }
+  .faq__item p { color: var(--ink-soft); font-size: 1rem; }
 
   /* ---------- form ---------- */
   .form-card {
@@ -475,8 +537,44 @@
     </div>
   </section>
 
+  <!-- ===================== FAQ ===================== -->
+  <!-- The same text is in the FAQPage JSON-LD in <head>. Change both together.
+       The price answer also repeats CAREFILE.OFFER. If you turn SHOW_PRICING off,
+       this one hides itself, but take the price question out of the JSON-LD too. -->
+  <section aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">Common questions</h2>
+      <div class="faq">
+        <div class="faq__item">
+          <h3>Who is The Care File for?</h3>
+          <p>Anyone who has become the one keeping track of a parent&rsquo;s care, and wants the rest of the family to see what they see.</p>
+        </div>
+        <div class="faq__item">
+          <h3>What goes in the record?</h3>
+          <p>Medications, conditions, doctors, insurance, appointments and updates, all in one place. You can snap a photo of the discharge papers and we organize it for you.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Can my brothers and sisters see it too?</h3>
+          <p>Yes. Everyone in the family sees the same updates, so you don&rsquo;t have to explain it all over again.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Can I use it today?</h3>
+          <p>Not yet. The Care File is still in development and there&rsquo;s no app to sign in to. We&rsquo;re onboarding a small group of family caregivers first. Add your email and we&rsquo;ll reach out.</p>
+        </div>
+        <div class="faq__item" data-price-gated>
+          <h3>How much will it cost?</h3>
+          <p>Founding members lock in $99 for the first year. Standard pricing will be $15/month. That&rsquo;s our planned launch pricing and it isn&rsquo;t final. Joining the list costs nothing, and we&rsquo;ll confirm the price with you before anyone is charged.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Does it give medical advice?</h3>
+          <p>No. The Care File is not a medical service and does not provide medical advice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== SECOND CTA ===================== -->
-  <section aria-labelledby="cta-title">
+  <section class="section--tint" aria-labelledby="cta-title">
     <div class="wrap">
       <h2 id="cta-title">Get early access</h2>
       <p class="lede">Two questions, thirty seconds. We&rsquo;ll reach out personally.</p>

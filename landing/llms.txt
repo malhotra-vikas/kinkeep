@@ -4,6 +4,9 @@
 > parent: medications, doctors, appointments and updates in one place the
 > whole family can see.
 
+The Care File was previously called KinKeep, and its web address still
+uses that name. They are the same product.
+
 The Care File is in early access. There is a waitlist and no product
 login yet.
 
